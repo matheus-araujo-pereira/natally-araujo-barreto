@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #FAF7F4;
+  --surface: #FFFFFF;
+  --sand: #F4EFEA;
+  --sand-deep: #ECE4DC;
+  --border-soft: #E5DCD2;
+  --espresso: #241C19;
+  --taupe: #5A4F4A;
+  --marsala: #9E4747;
+  --marsala-hover: #7F3535;
+  --gold: #B6895B;
+  --sage: #556B5E;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-surface: var(--surface);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-border-soft: var(--border-soft);
+  --color-espresso: var(--espresso);
+  --color-taupe: var(--taupe);
+  --color-marsala: var(--marsala);
+  --color-marsala-hover: var(--marsala-hover);
+  --color-gold: var(--gold);
+  --color-sage: var(--sage);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--espresso);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(158, 71, 71, 0.16);
+  color: #241C19;
+}
+
+/* Subtle editorial paper texture for warm hero & closing bands */
+.editorial-paper {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(182, 137, 91, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 20%, rgba(158, 71, 71, 0.055), transparent 40%);
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #E5DCD2 15%,
+    #B6895B 50%,
+    #E5DCD2 85%,
+    transparent 100%
+  );
+  opacity: 0.7;
+}
