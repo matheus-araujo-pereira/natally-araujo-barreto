@@ -1,20 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { natallyData } from "@/data/natally";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -122,7 +121,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       addressRegion: "SE",
       addressCountry: "BR",
     },
-    alumniOf: natallyData.education.items.map((edu) => ({
+    alumniOf: [
+      ...natallyData.education.academic,
+      ...natallyData.education.complementary,
+    ].map((edu) => ({
       "@type": "EducationalOrganization",
       name: edu.institution,
     })),
@@ -133,7 +135,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${cormorant.variable} ${plusJakarta.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ivory text-espresso font-sans flex flex-col selection:bg-marsala/15 selection:text-espresso">
         <script

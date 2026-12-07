@@ -15,14 +15,14 @@ export function Footer() {
           <div className="flex items-center gap-3.5">
             <a
               href="#inicio"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold/65 bg-surface font-serif text-lg font-semibold text-espresso transition-colors hover:border-marsala"
+              className="flex h-9.5 w-9.5 items-center justify-center rounded-lg border border-gold/65 bg-surface font-display text-sm font-semibold text-espresso transition-colors hover:border-marsala"
               aria-label="Voltar ao início"
             >
               <span>N</span>
               <span className="text-marsala">B</span>
             </a>
             <div>
-              <p className="font-serif text-xl font-semibold text-espresso">
+              <p className="font-display text-base font-semibold text-espresso">
                 {profile.name}
               </p>
               <p className="text-xs text-taupe">
@@ -101,10 +101,10 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-border-soft/80 pt-6 text-[11px] text-taupe sm:flex-row sm:items-center">
           <p>
-            © 2026 {profile.name}. Apresentação executiva &amp; trajetória em
+            © 2026 {profile.name}. Apresentação profissional &amp; trajetória em
             Gestão de Pessoas.
           </p>
-          <p className="font-serif text-sm italic text-taupe">
+          <p className="text-xs font-medium text-taupe">
             Pessoas, cultura e resultados sustentáveis.
           </p>
         </div>

@@ -11,16 +11,16 @@ function RecommendationCard({
 }) {
   return (
     <article
-      className={`flex h-full flex-col justify-between rounded-2xl border bg-surface p-6 sm:p-7 transition-colors hover:border-gold/75 ${
+      className={`flex h-full flex-col justify-between rounded-2xl border bg-surface p-6 transition-colors hover:border-gold/75 sm:p-7 ${
         featured ? "border-gold/55" : "border-border-soft"
       }`}
     >
       <div>
-        {/* Sculptural Quote Glyph + Editorial Highlight */}
-        <div className="flex items-start justify-between gap-4">
+        {/* Top Row: Subtle Quote Marker + Date */}
+        <div className="flex items-center justify-between gap-4">
           <span
             aria-hidden="true"
-            className="font-serif text-5xl leading-none text-gold/55 select-none"
+            className="font-display text-3xl font-semibold leading-none text-gold/65 select-none"
           >
             “
           </span>
@@ -29,11 +29,11 @@ function RecommendationCard({
           </span>
         </div>
 
-        <p className="mt-1 font-serif text-xl italic leading-snug text-espresso sm:text-[1.3rem]">
+        <p className="mt-2 font-display text-[16px] font-semibold leading-snug text-espresso">
           {item.highlight}
         </p>
 
-        <div className="mt-4 space-y-3 text-sm leading-relaxed text-taupe">
+        <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-taupe">
           {item.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -44,12 +44,12 @@ function RecommendationCard({
       <footer className="mt-6 flex items-start gap-3.5 border-t border-border-soft/80 pt-5">
         <div
           aria-hidden="true"
-          className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-sand font-serif text-base font-semibold text-marsala"
+          className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-sand font-display text-xs font-semibold text-marsala"
         >
           {item.initials}
         </div>
         <div className="min-w-0">
-          <p className="font-serif text-lg font-semibold leading-tight text-espresso">
+          <p className="font-display text-[15px] font-semibold leading-tight text-espresso">
             {item.author}
           </p>
           <p className="mt-1 text-xs font-medium leading-snug text-marsala/90">
@@ -79,12 +79,12 @@ export function RecommendationsSection() {
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-marsala">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-marsala">
               {recommendations.eyebrow}
             </p>
             <h2
               id="recomendacoes-heading"
-              className="mt-3 font-serif text-3xl font-semibold leading-[1.1] tracking-tight text-espresso sm:text-4xl lg:text-[2.65rem]"
+              className="mt-3 font-display text-2xl font-semibold leading-[1.18] tracking-[-0.02em] text-espresso sm:text-3xl lg:text-[2.15rem]"
             >
               {recommendations.title}
             </h2>
@@ -105,8 +105,8 @@ export function RecommendationsSection() {
           </a>
         </div>
 
-        {/* Top Row: 2 Longer Detailed Recommendations */}
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Top Row: 2 Detailed Recommendations */}
+        <div className="mt-11 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {featuredItems.map((item) => (
             <RecommendationCard key={item.id} item={item} featured />
           ))}

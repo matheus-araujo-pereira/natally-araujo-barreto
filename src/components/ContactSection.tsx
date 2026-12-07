@@ -95,18 +95,18 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Editorial Invite & Direct Channels */}
+          {/* Left Column: Invite & Direct Channels */}
           <div className="lg:col-span-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-marsala">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-marsala">
               {contactSection.eyebrow}
             </p>
             <h2
               id="contato-heading"
-              className="mt-3 font-serif text-3xl font-semibold leading-[1.1] tracking-tight text-espresso sm:text-4xl lg:text-[2.65rem]"
+              className="mt-3 font-display text-2xl font-semibold leading-[1.18] tracking-[-0.02em] text-espresso sm:text-3xl lg:text-[2.15rem]"
             >
               {contactSection.title}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-taupe sm:text-[15.5px]">
+            <p className="mt-4 text-sm leading-relaxed text-taupe sm:text-[15px]">
               {contactSection.intro}
             </p>
 
@@ -127,8 +127,8 @@ export function ContactSection() {
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-taupe">
-                      E-mail direto
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe">
+                      E-mail
                     </span>
                     <span className="block truncate text-sm font-medium text-espresso">
                       {contacts.email}
@@ -168,7 +168,7 @@ export function ContactSection() {
                       <WhatsAppIcon className="h-4 w-4" />
                     </span>
                     <div>
-                      <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-taupe">
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe">
                         {contacts.whatsapp.label}
                       </span>
                       <span className="block text-sm font-medium text-espresso">
@@ -195,7 +195,7 @@ export function ContactSection() {
                     <LinkedInIcon className="h-4 w-4" />
                   </span>
                   <div>
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-taupe">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe">
                       {contacts.linkedin.label}
                     </span>
                     <span className="block text-sm font-medium text-espresso">
@@ -222,7 +222,7 @@ export function ContactSection() {
                       <InstagramIcon className="h-4 w-4" />
                     </span>
                     <div>
-                      <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-taupe">
+                      <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-taupe">
                         {contacts.instagram.label}
                       </span>
                       <span className="block text-sm font-medium text-espresso">
@@ -239,15 +239,15 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: Refined Quick-Contact Form */}
+          {/* Right Column: Quick-Contact Form */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-2xl border border-border-soft bg-surface p-6 shadow-[0_18px_48px_-32px_rgba(36,28,25,0.22)] sm:p-8">
+            <div className="relative overflow-hidden rounded-2xl border border-border-soft bg-surface p-6 shadow-[0_18px_48px_-32px_rgba(36,28,25,0.2)] sm:p-8">
               <div
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-marsala via-gold to-marsala/40"
               />
 
-              <h3 className="font-serif text-2xl font-semibold text-espresso sm:text-[1.7rem]">
+              <h3 className="font-display text-xl font-semibold text-espresso">
                 Envie uma mensagem rápida
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-taupe sm:text-sm">

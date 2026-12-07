@@ -31,7 +31,6 @@ export interface DigitalPresenceMetric {
   value: string;
   label: string;
   detail?: string;
-  isSageBadge?: boolean;
 }
 
 export interface Pillar {
@@ -42,7 +41,6 @@ export interface Pillar {
   description: string;
   highlights: string[];
   icon: PillarIconKey;
-  sageTag?: string;
 }
 
 export interface ExperienceItem {
@@ -54,7 +52,6 @@ export interface ExperienceItem {
   duration: string;
   location: string;
   isCurrent?: boolean;
-  sageBadge?: string;
   summary?: string;
   achievements: string[];
   skillsHighlight?: string;
@@ -74,7 +71,7 @@ export interface EducationItem {
 export interface CertificationItem {
   id: string;
   title: string;
-  category: string;
+  issuerOrArea: string;
 }
 
 export interface LanguageItem {
@@ -124,11 +121,6 @@ export interface NatallyProfileData {
       width: number;
       height: number;
     };
-    gptwBadge: {
-      label: string;
-      period: string;
-      fullLabel: string;
-    };
   };
   seo: {
     title: string;
@@ -168,7 +160,8 @@ export interface NatallyProfileData {
     eyebrow: string;
     title: string;
     intro: string;
-    items: EducationItem[];
+    academic: EducationItem[];
+    complementary: EducationItem[];
   };
   certifications: CertificationItem[];
   keyCompetencies: string[];
@@ -210,7 +203,7 @@ export const natallyData: NatallyProfileData = {
     ],
     heroStatement: "Conectando pessoas, cultura e resultados sustentáveis.",
     heroSummary:
-      "Coordenadora de Recursos Humanos na Expro, multinacional do setor de óleo e gás, apoiando operações e lideranças da região Nordeste e conduzindo projetos de abrangência LATAM em cultura organizacional, DHO e Great Place to Work (GPTW).",
+      "Coordenadora de Recursos Humanos na Expro, apoiando operações e lideranças da região Nordeste na implementação de estratégias de gestão de pessoas, desenvolvimento humano e fortalecimento da cultura organizacional.",
     location: "Aracaju, Sergipe, Brasil",
     shortLocation: "Aracaju, SE",
     followersDisplay: "4.468 seguidores",
@@ -218,20 +211,15 @@ export const natallyData: NatallyProfileData = {
     photo: {
       src: "/images/natally-perfil.jpeg",
       alt: "Retrato profissional de Natally Barreto, HR Coordinator especializada em RH Estratégico e DHO",
-      width: 400,
-      height: 400,
-    },
-    gptwBadge: {
-      label: "Great Place To Work Certificada",
-      period: "JUL 2026-JUL 2027 LATAM",
-      fullLabel: "Great Place To Work Certificada (JUL 2026-JUL 2027 LATAM)",
+      width: 1086,
+      height: 1448,
     },
   },
 
   seo: {
     title: "Natally Barreto — HR Coordinator | RH Estratégico & DHO",
     description:
-      "Apresentação executiva de Natally Barreto, HR Coordinator na Expro. Especialista em RH Estratégico & DHO, Treinamento e Desenvolvimento, Análise Comportamental (Profiler/DISC), Gestão de Pessoas, Profissional Coaching, GPTW LATAM e DEI em Aracaju, Sergipe.",
+      "Apresentação profissional de Natally Barreto, HR Coordinator na Expro. Especialista em RH Estratégico & DHO, Treinamento e Desenvolvimento, Análise Comportamental (Profiler/DISC), Gestão de Pessoas, Profissional Coaching e DEI em Aracaju, Sergipe.",
     siteName: "Natally Barreto",
     keywords: [
       "Natally Barreto",
@@ -243,8 +231,6 @@ export const natallyData: NatallyProfileData = {
       "Análise Comportamental Profiler",
       "Gestão de Pessoas",
       "Profissional Coaching",
-      "Great Place To Work",
-      "GPTW LATAM",
       "DEI",
       "Expro",
       "Aracaju",
@@ -252,7 +238,7 @@ export const natallyData: NatallyProfileData = {
     ],
     ogTitle: "Natally Barreto | HR Coordinator · RH Estratégico & DHO",
     ogDescription:
-      "HR Coordinator na Expro (Great Place To Work Certificada JUL 2026-JUL 2027 LATAM). RH Estratégico & DHO, Treinamento e Desenvolvimento, Análise Comportamental, Gestão de Pessoas e Profissional Coaching.",
+      "HR Coordinator na Expro. RH Estratégico & DHO, Treinamento e Desenvolvimento, Análise Comportamental, Gestão de Pessoas e Profissional Coaching.",
   },
 
   navigation: [
@@ -263,6 +249,12 @@ export const natallyData: NatallyProfileData = {
     { label: "Recomendações", href: "#recomendacoes" },
   ],
 
+  /**
+   * Contatos centralizados para atualização rápida.
+   * Quando Natally definir um canal ou número profissional definitivo,
+   * basta editar os valores abaixo. Campos opcionais (`whatsapp`, `instagram`)
+   * deixam de renderizar botões automaticamente caso sejam removidos ou fiquem vazios.
+   */
   contacts: {
     email: "natally.araujobarreto@gmail.com",
     linkedin: {
@@ -288,24 +280,22 @@ export const natallyData: NatallyProfileData = {
     {
       value: "4.468",
       label: "Seguidores no LinkedIn",
-      detail: "Presença ativa em RH, cultura e carreira",
+      detail: "Presença ativa em RH, carreira e desenvolvimento",
     },
     {
       value: "+500",
-      label: "Mais de 500 conexões",
-      detail: "Rede profissional no Nordeste e LATAM",
+      label: "Conexões profissionais",
+      detail: "Rede consolidada em gestão de pessoas e lideranças",
     },
     {
-      value: "GPTW",
-      label: "Great Place To Work Certificada",
-      detail: "JUL 2026-JUL 2027 LATAM",
-      isSageBadge: true,
+      value: "MBA",
+      label: "Gestão de Pessoas & RH",
+      detail: "Pós-graduação e especialização em DEI",
     },
     {
-      value: "LATAM",
-      label: "Projetos de RH",
-      detail: "Operações Nordeste e escopo regional",
-      isSageBadge: true,
+      value: "Profiler",
+      label: "Análise Comportamental",
+      detail: "Metodologias Profiler, DISC e Coaching",
     },
   ],
 
@@ -314,7 +304,7 @@ export const natallyData: NatallyProfileData = {
     title: "RH estratégico que gera valor real ao negócio e às pessoas.",
     quote:
       "Acredito que um RH estratégico exerce um papel fundamental na geração de valor para o negócio, conectando pessoas, cultura e resultados.",
-    quoteAttribution: "Propósito de atuação executiva",
+    quoteAttribution: "Propósito profissional",
     paragraphs: [
       "Atuo como Coordenadora de Recursos Humanos na Expro, multinacional do setor de óleo e gás, apoiando as operações e as lideranças da região Nordeste na implementação de estratégias de gestão de pessoas alinhadas aos objetivos do negócio e à excelência operacional.",
       "Minha atuação abrange Recrutamento & Seleção, Desenvolvimento Humano, Treinamento & Desenvolvimento, Gestão de Talentos e condução de projetos de abrangência LATAM, além de iniciativas voltadas ao fortalecimento da cultura organizacional, engajamento dos colaboradores e programas relacionados ao Great Place to Work (GPTW).",
@@ -323,10 +313,10 @@ export const natallyData: NatallyProfileData = {
       "Acredito que um RH estratégico exerce um papel fundamental na geração de valor para o negócio, conectando pessoas, cultura e resultados. Meu propósito é apoiar líderes e equipes na construção de ambientes de trabalho seguros, colaborativos e de alta performance, promovendo o desenvolvimento contínuo e contribuindo para o crescimento sustentável da organização.",
     ],
     credentialsSummary: [
-      { label: "Base atual", value: "Expro · Operações Nordeste & Projetos LATAM" },
-      { label: "Certificação", value: "Great Place To Work (JUL 2026-JUL 2027 LATAM)" },
-      { label: "Formação executiva", value: "MBA em Gestão de Pessoas e Recursos Humanos" },
-      { label: "Especialização", value: "Acessibilidade, Diversidade e Inclusão · Profiler · Coaching" },
+      { label: "Atuação atual", value: "HR Coordinator · Expro (Região Nordeste)" },
+      { label: "Pós-graduação", value: "MBA em Gestão de Pessoas e Recursos Humanos" },
+      { label: "Especialização", value: "Acessibilidade, Diversidade e Inclusão (DEI)" },
+      { label: "Metodologias", value: "Analista Comportamental Profiler · DISC · Coaching" },
     ],
   },
 
@@ -337,19 +327,18 @@ export const natallyData: NatallyProfileData = {
       "Seis frentes integradas que unem visão de negócio, método e sensibilidade humana para sustentar cultura, liderança e performance.",
     items: [
       {
-        id: "rh-estrategico-bp",
+        id: "rh-estrategico",
         number: "01",
-        title: "RH Estratégico & Business Partner",
+        title: "RH Estratégico",
         subtitle: "Alinhamento entre gente, operação e negócio",
         description:
-          "Parceria próxima com lideranças na condução de projetos de abrangência LATAM, estruturação de processos de RH e decisões estratégicas orientadas à excelência operacional.",
+          "Atuação próxima às lideranças na estruturação de processos de RH, condução de projetos corporativos e decisões orientadas à excelência operacional e ao crescimento sustentável.",
         highlights: [
-          "Projetos LATAM",
           "Apoio às lideranças",
           "Estruturação de processos",
+          "Projetos de RH",
         ],
         icon: "compass",
-        sageTag: "Projetos LATAM",
       },
       {
         id: "atracao-selecao",
@@ -380,19 +369,18 @@ export const natallyData: NatallyProfileData = {
         icon: "graduationCap",
       },
       {
-        id: "cultura-engajamento-gptw",
+        id: "cultura-engajamento",
         number: "04",
-        title: "Cultura Organizacional, Engajamento & GPTW",
+        title: "Cultura Organizacional & Engajamento",
         subtitle: "Ambientes de confiança e marca empregadora",
         description:
-          "Estratégias de clima organizacional e programas Great Place to Work (GPTW), fortalecimento de Employer Branding, endomarketing e cuidado ativo com a experiência do colaborador.",
+          "Estratégias de clima organizacional e iniciativas de engajamento, fortalecimento de Employer Branding, endomarketing e cuidado ativo com a experiência do colaborador.",
         highlights: [
           "Clima organizacional",
           "Employer Branding",
           "Endomarketing & EX",
         ],
         icon: "award",
-        sageTag: "GPTW LATAM",
       },
       {
         id: "analise-comportamental-coaching",
@@ -429,7 +417,7 @@ export const natallyData: NatallyProfileData = {
     eyebrow: "03 · Experiência",
     title: "Trajetória Profissional",
     intro:
-      "Atuação consistente em ambientes corporativos de alta exigência — de serviços financeiros e telecomunicações a multinacional do setor de óleo e gás.",
+      "Evolução consistente em ambientes corporativos de alta exigência — de serviços financeiros e telecomunicações a multinacional do setor de óleo e gás.",
     items: [
       {
         id: "expro",
@@ -440,9 +428,8 @@ export const natallyData: NatallyProfileData = {
         duration: "8 meses",
         location: "Aracaju, Sergipe, Brasil · No local",
         isCurrent: true,
-        sageBadge: "GPTW Certificada · JUL 2026-JUL 2027 LATAM",
         summary:
-          "Coordenação de Recursos Humanos apoiando as operações e lideranças da região Nordeste em multinacional de óleo e gás, atuando nas frentes centrais de gente, cultura e projetos LATAM.",
+          "Coordenação de Recursos Humanos apoiando as operações e lideranças da região Nordeste em multinacional do setor de óleo e gás, com atuação nas principais frentes de gestão de pessoas e desenvolvimento organizacional.",
         achievements: [
           "Talent Acquisition",
           "Learning & Development",
@@ -454,8 +441,8 @@ export const natallyData: NatallyProfileData = {
         ],
         focusAreas: [
           "Operações Nordeste",
-          "Projetos LATAM",
-          "Great Place To Work (GPTW)",
+          "Desenvolvimento Organizacional",
+          "Apoio às Lideranças",
         ],
       },
       {
@@ -466,7 +453,6 @@ export const natallyData: NatallyProfileData = {
         period: "mai. de 2025 - mai. de 2026",
         duration: "1 ano 1 mês",
         location: "Aracaju, Sergipe, Brasil · No local",
-        sageBadge: "Clima Organizacional · GPTW",
         achievements: [
           "Condução de processos seletivos para diversos níveis hierárquicos, com foco em posições Comerciais e Operacionais nas regionais de SE, BA e AL;",
           "Planejamento e execução de estratégias voltadas à melhoria de indicadores de clima organizacional (GPTW);",
@@ -478,7 +464,7 @@ export const natallyData: NatallyProfileData = {
           "Entrevistas por competências, Avaliação comportamental e mais 10 competências",
         focusAreas: [
           "Regionais SE · BA · AL",
-          "Clima (GPTW)",
+          "Clima Organizacional",
           "Employer Branding",
           "Treinamentos Estratégicos",
         ],
@@ -520,11 +506,11 @@ export const natallyData: NatallyProfileData = {
   },
 
   education: {
-    eyebrow: "04 · Formação & Credenciais",
-    title: "Formação Acadêmica & Qualificações",
+    eyebrow: "04 · Formação & Certificações",
+    title: "Formação Acadêmica & Certificações",
     intro:
-      "Formação contínua e detalhada integrando gestão estratégica de pessoas, psicologia das organizações, análise comportamental, coaching e diversidade e inclusão.",
-    items: [
+      "Formação sólida e certificações voltadas à gestão de pessoas, análise comportamental, coaching, recrutamento, comunicação e diversidade e inclusão.",
+    academic: [
       {
         id: "mba-focus",
         institution: "Faculdade Focus",
@@ -570,6 +556,8 @@ export const natallyData: NatallyProfileData = {
         category: "Graduação · Tecnólogo",
         period: "2019 – 2021",
       },
+    ],
+    complementary: [
       {
         id: "sensum-profiler",
         institution: "Instituto Sensum",
@@ -582,7 +570,7 @@ export const natallyData: NatallyProfileData = {
         id: "ibc-coaching",
         institution: "Instituto Brasileiro de Coaching - IBC",
         degree: "Formação e Certificação em Coaching, Desenvolvimento humano",
-        category: "Certificação em Coaching",
+        category: "Formação & Certificação",
         period: "jan. de 2019 – mar. de 2019",
         grade: "Nível de formação: A",
       },
@@ -591,40 +579,46 @@ export const natallyData: NatallyProfileData = {
 
   certifications: [
     {
+      id: "profiler",
+      title: "Analista Comportamental — Profiler",
+      issuerOrArea: "Instituto Sensum · Metodologia Comportamental",
+    },
+    {
       id: "rh-40-agil",
-      title: "Formação Ágil — RH 4.0: Digital Agile & Transforming Business Partner",
-      category: "RH Estratégico & Ágil",
+      title:
+        "Formação Ágil — RH 4.0: Digital Agile & Transforming Business Partner",
+      issuerOrArea: "RH 4.0 & Agilidade",
     },
     {
       id: "oratoria-persuasiva",
       title: "Oratória Persuasiva / Orador Expert",
-      category: "Comunicação Executiva",
+      issuerOrArea: "Comunicação",
     },
     {
       id: "rs-comportamental",
       title: "Recrutamento e Seleção Comportamental",
-      category: "Atração de Talentos",
+      issuerOrArea: "Atração & Seleção",
     },
     {
       id: "rs-alta-performance",
       title: "Recrutamento e Seleção para Alta Performance 2.0",
-      category: "Atração de Talentos",
+      issuerOrArea: "Atração & Seleção",
     },
     {
       id: "lgpd-20h",
       title: "Privacidade de Dados — LGPD (20h)",
-      category: "Governança & Compliance",
+      issuerOrArea: "Governança & Compliance",
     },
   ],
 
   keyCompetencies: [
-    "Atração de Talentos Global",
+    "Atração de Talentos",
     "Desenvolvimento de Liderança",
     "Comunicação Empresarial",
-    "Gestão de Clima (GPTW)",
+    "Clima Organizacional",
     "Employer Branding",
     "Análise Comportamental (Profiler/DISC)",
-    "DEI",
+    "Diversidade, Equidade e Inclusão (DEI)",
   ],
 
   languages: [
@@ -734,15 +728,15 @@ export const natallyData: NatallyProfileData = {
 
   contactSection: {
     eyebrow: "06 · Contato",
-    title: "Vamos construir conexões que transformam.",
+    title: "Vamos conversar?",
     intro:
-      "Aberta a conversas estratégicas sobre Gestão de Pessoas, DHO, cultura organizacional, projetos de RH, parcerias corporativas e networking executivo.",
-    availabilityNote: "Aracaju, Sergipe, Brasil · Atuação regional Nordeste & LATAM",
+      "Aberta a conversas estratégicas sobre Gestão de Pessoas, DHO, cultura organizacional, projetos de RH, parcerias corporativas e networking profissional.",
+    availabilityNote: "Aracaju, Sergipe, Brasil · Atuação na região Nordeste",
     subjectSuggestions: [
       "Projeto de RH & DHO",
-      "Networking Executivo",
+      "Networking Profissional",
       "Palestra ou Mentoria",
-      "Cultura & GPTW",
+      "Cultura & Engajamento",
     ],
   },
 };

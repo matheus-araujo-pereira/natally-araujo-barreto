@@ -28,10 +28,10 @@ export default async function OpenGraphImage() {
           padding: "46px",
           position: "relative",
           color: "#241C19",
-          fontFamily: "Georgia, serif",
+          fontFamily: "sans-serif",
         }}
       >
-        {/* Outer matte gold hairline frame */}
+        {/* Outer subtle frame */}
         <div
           style={{
             width: "100%",
@@ -51,8 +51,8 @@ export default async function OpenGraphImage() {
             style={{
               position: "absolute",
               left: 0,
-              top: 40,
-              bottom: 40,
+              top: 44,
+              bottom: 44,
               width: "4px",
               backgroundColor: "#9E4747",
             }}
@@ -77,40 +77,38 @@ export default async function OpenGraphImage() {
                   alignItems: "center",
                   padding: "6px 14px",
                   borderRadius: "999px",
-                  backgroundColor: "rgba(85, 107, 94, 0.12)",
-                  border: "1px solid rgba(85, 107, 94, 0.28)",
-                  color: "#556B5E",
+                  backgroundColor: "#F4EFEA",
+                  border: "1px solid #E5DCD2",
+                  color: "#5A4F4A",
                   fontSize: "14px",
-                  fontFamily: "sans-serif",
                   fontWeight: 600,
-                  letterSpacing: "0.06em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                 }}
               >
-                GPTW LATAM (JUL 2026–JUL 2027) · EXPRO
+                {natallyData.profile.currentRole} · {natallyData.profile.currentCompany}
               </div>
               <span
                 style={{
                   fontSize: "15px",
-                  fontFamily: "sans-serif",
                   color: "#5A4F4A",
-                  letterSpacing: "0.04em",
+                  letterSpacing: "0.02em",
                 }}
               >
-                {natallyData.profile.shortLocation}
+                {natallyData.profile.location}
               </span>
             </div>
 
             {/* Center Title & Positioning */}
             <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-              <div style={{ display: "flex", alignItems: "baseline", gap: "16px" }}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: "14px" }}>
                 <span
                   style={{
-                    fontSize: "72px",
+                    fontSize: "60px",
                     fontWeight: 600,
-                    lineHeight: 1.02,
+                    lineHeight: 1.08,
                     color: "#241C19",
-                    letterSpacing: "-0.02em",
+                    letterSpacing: "-0.025em",
                   }}
                 >
                   {natallyData.profile.name}
@@ -119,7 +117,7 @@ export default async function OpenGraphImage() {
 
               <div
                 style={{
-                  width: "84px",
+                  width: "72px",
                   height: "2px",
                   backgroundColor: "#B6895B",
                 }}
@@ -127,25 +125,23 @@ export default async function OpenGraphImage() {
 
               <div
                 style={{
-                  fontSize: "24px",
+                  fontSize: "23px",
                   lineHeight: 1.4,
                   color: "#9E4747",
-                  fontFamily: "sans-serif",
                   fontWeight: 600,
                 }}
               >
-                HR Coordinator · RH Estratégico & DHO
+                RH Estratégico &amp; DHO · Gestão de Pessoas
               </div>
 
               <div
                 style={{
-                  fontSize: "19px",
-                  lineHeight: 1.55,
+                  fontSize: "18px",
+                  lineHeight: 1.6,
                   color: "#5A4F4A",
-                  fontFamily: "sans-serif",
                 }}
               >
-                Treinamento e Desenvolvimento · Análise Comportamental · Gestão de Pessoas · Profissional Coaching
+                Treinamento e Desenvolvimento · Análise Comportamental · Profissional Coaching
               </div>
             </div>
 
@@ -157,7 +153,6 @@ export default async function OpenGraphImage() {
                 justifyContent: "space-between",
                 borderTop: "1px solid #E5DCD2",
                 paddingTop: "18px",
-                fontFamily: "sans-serif",
                 fontSize: "16px",
                 color: "#5A4F4A",
               }}
@@ -169,24 +164,24 @@ export default async function OpenGraphImage() {
             </div>
           </div>
 
-          {/* Right Framed Portrait */}
+          {/* Right Framed Portrait (3:4 portrait matching 1086x1448) */}
           <div
             style={{
               display: "flex",
               position: "relative",
-              width: "334px",
-              height: "384px",
+              width: "316px",
+              height: "412px",
             }}
           >
             {/* Offset matte gold frame */}
             <div
               style={{
                 position: "absolute",
-                top: "14px",
-                left: "14px",
-                width: "316px",
-                height: "366px",
-                border: "2px solid #B6895B",
+                top: "12px",
+                left: "12px",
+                width: "300px",
+                height: "396px",
+                border: "1.5px solid #B6895B",
                 borderRadius: "20px",
               }}
             />
@@ -196,8 +191,8 @@ export default async function OpenGraphImage() {
                 position: "absolute",
                 top: "0px",
                 left: "0px",
-                width: "316px",
-                height: "366px",
+                width: "300px",
+                height: "396px",
                 borderRadius: "20px",
                 overflow: "hidden",
                 border: "1px solid #E5DCD2",
@@ -207,11 +202,11 @@ export default async function OpenGraphImage() {
               <img
                 src={profilePhotoSrc}
                 alt={natallyData.profile.name}
-                width={316}
-                height={366}
+                width={300}
+                height={396}
                 style={{
-                  width: "316px",
-                  height: "366px",
+                  width: "300px",
+                  height: "396px",
                   objectFit: "cover",
                   objectPosition: "top",
                 }}

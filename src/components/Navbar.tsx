@@ -12,7 +12,7 @@ export function Navbar() {
   const hasInstagram = Boolean(contacts.instagram?.url);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-soft/80 bg-ivory/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border-soft/80 bg-ivory/92 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Brand Monogram & Name */}
         <a
@@ -21,15 +21,15 @@ export function Navbar() {
           className="group flex items-center gap-3 focus:outline-none"
           aria-label={`${profile.name} — voltar ao topo`}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold/65 bg-surface font-serif text-lg font-semibold tracking-tight text-espresso shadow-[0_1px_2px_rgba(36,28,25,0.04)] transition-colors group-hover:border-marsala">
+          <span className="flex h-9.5 w-9.5 items-center justify-center rounded-lg border border-gold/65 bg-surface font-display text-sm font-semibold tracking-tight text-espresso shadow-[0_1px_2px_rgba(36,28,25,0.04)] transition-colors group-hover:border-marsala">
             <span>N</span>
             <span className="text-marsala">B</span>
           </span>
           <div className="flex flex-col leading-none">
-            <span className="font-serif text-xl font-semibold tracking-tight text-espresso">
+            <span className="font-display text-[17px] font-semibold tracking-[-0.015em] text-espresso">
               {profile.name}
             </span>
-            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-taupe">
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-taupe">
               {profile.currentRole}
             </span>
           </div>

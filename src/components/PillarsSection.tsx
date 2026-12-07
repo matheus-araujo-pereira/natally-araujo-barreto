@@ -14,12 +14,12 @@ export function PillarsSection() {
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-marsala">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-marsala">
               {pillars.eyebrow}
             </p>
             <h2
               id="atuacao-heading"
-              className="mt-3 font-serif text-3xl font-semibold leading-[1.1] tracking-tight text-espresso sm:text-4xl lg:text-[2.65rem]"
+              className="mt-3 font-display text-2xl font-semibold leading-[1.18] tracking-[-0.02em] text-espresso sm:text-3xl lg:text-[2.15rem]"
             >
               {pillars.title}
             </h2>
@@ -30,36 +30,28 @@ export function PillarsSection() {
         </div>
 
         {/* 6 Pillars Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-11 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {pillars.items.map((pillar) => (
             <article
               key={pillar.id}
-              className="group relative flex flex-col justify-between rounded-2xl border border-border-soft bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/80 hover:shadow-[0_18px_40px_-28px_rgba(36,28,25,0.22)] sm:p-7"
+              className="group relative flex flex-col justify-between rounded-2xl border border-border-soft bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/80 hover:shadow-[0_18px_40px_-28px_rgba(36,28,25,0.2)] sm:p-7"
             >
               <div>
                 {/* Card Top Meta Row */}
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border-soft bg-ivory text-marsala transition-colors group-hover:border-gold/60 group-hover:bg-sand">
-                      <PillarIcon icon={pillar.icon} className="h-[19px] w-[19px]" />
-                    </span>
-                    <span className="font-serif text-2xl font-medium text-gold">
-                      {pillar.number}
-                    </span>
-                  </div>
-
-                  {pillar.sageTag && (
-                    <span className="inline-flex items-center rounded-full border border-sage/30 bg-sage/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-sage">
-                      {pillar.sageTag}
-                    </span>
-                  )}
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border-soft bg-ivory text-marsala transition-colors group-hover:border-gold/60 group-hover:bg-sand">
+                    <PillarIcon icon={pillar.icon} className="h-[19px] w-[19px]" />
+                  </span>
+                  <span className="font-display text-sm font-semibold tracking-wider text-gold">
+                    {pillar.number}
+                  </span>
                 </div>
 
                 {/* Title & Subtitle */}
-                <h3 className="mt-5 font-serif text-[1.45rem] font-semibold leading-snug text-espresso">
+                <h3 className="mt-5 font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-espresso">
                   {pillar.title}
                 </h3>
-                <p className="mt-1 text-xs font-medium tracking-wide text-marsala/90">
+                <p className="mt-1 text-xs font-medium text-marsala/90">
                   {pillar.subtitle}
                 </p>
 

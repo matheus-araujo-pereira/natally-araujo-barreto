@@ -20,10 +20,10 @@ export default function Icon() {
           border: "3px solid #B6895B",
           borderRadius: "14px",
           color: "#241C19",
-          fontFamily: "Georgia, serif",
-          fontSize: "30px",
+          fontFamily: "sans-serif",
+          fontSize: "26px",
           fontWeight: 600,
-          letterSpacing: "-0.03em",
+          letterSpacing: "-0.04em",
         }}
       >
         <span style={{ color: "#241C19" }}>N</span>
